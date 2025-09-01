@@ -1,0 +1,36 @@
+fetch_candidates:
+  description: >
+    Search for potential candidates on platforms like LinkedIn, GitHub 
+    based on the job title, required skills, and location.
+  expected_output: >
+    A structured list of candidate profiles including name, skills, experience, 
+    profile URL, and location.
+  agent: candidate_sourcer
+
+screen_candidates:
+  description: >
+    Evaluate the fetched candidate profiles against the job requirements and rank 
+    or score them according to relevance and suitability.
+  expected_output: >
+    A list of scored candidates with a ranking or suitability score for each profile.
+  agent: screener
+
+validate_outputs:
+  description: >
+    Review candidate scores and email drafts for accuracy, clarity, and professionalism,
+    ensuring high quality and consistency.
+  expected_output: >
+    Validated candidate rankings and polished email drafts, ready for use.
+  agent: validator
+
+select_top_candidates:
+  description: >
+    From the validated candidate list, pick the top 5 candidates according to
+    their ranking or suitability score, and save them in a well-formatted
+    Markdown file named 'top_5_candidates.md'.
+  expected_output: >
+    A list of the top 5 candidate profiles including name, skills,
+    experience, profile URL, and location, along with a Markdown file
+    'top_5_candidates.md' containing this information.
+  agent: top_candidates_selector
+
